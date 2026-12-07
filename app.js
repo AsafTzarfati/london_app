@@ -7,9 +7,9 @@ const CSV_URL = 'places.csv';
 const GOOGLE_MAPS_KEY = 'AIzaSyCuaFAjkEVs484S_EaapYjgq1AQCFSxenE';
 
 // Pin colours from the market and the city: baked crust, roasted coffee, pillar box, Thames, beetroot.
-const PIN_COLORS = { 'מאפים וקינוחים': '#c98a12', 'קפה ותה': '#6f4a2f', 'אוכל': '#b3202a', 'קניות': '#2c5a70', 'שווקים ואזורים': '#6a3557' };
+const PIN_COLORS = { 'מאפים וקינוחים': '#c98a12', 'קפה ותה': '#6f4a2f', 'אוכל': '#b3202a', 'קניות': '#2c5a70', 'שווקים ואזורים': '#6a3557', 'אורות חג המולד': '#1e7a46' };
 
-const ICONS = { 'מאפים וקינוחים': '🧁', 'קפה ותה': '☕', 'אוכל': '🍜', 'קניות': '🛍️', 'שווקים ואזורים': '🎪' };
+const ICONS = { 'מאפים וקינוחים': '🧁', 'קפה ותה': '☕', 'אוכל': '🍜', 'קניות': '🛍️', 'שווקים ואזורים': '🎪', 'אורות חג המולד': '🎄' };
 const icon = cat => ICONS[cat] || '📍';
 
 const $ = id => document.getElementById(id);
@@ -25,6 +25,17 @@ const NEW_ROUTE = '\u0000new';
 const route = () => routes.find(r => r.name === routeName);
 const stopsOf = r => (r ? r.stops.map(n => places.find(p => p.name === n)).filter(Boolean) : []);
 const saveRoutes = () => { localStorage.setItem('london-routes', JSON.stringify(routes)); localStorage.setItem('london-route', routeName); };
+
+// Ready-made routes: each lands once on every phone, then it's an ordinary route (edit it, delete it for good).
+const PRESETS = [{ name: 'ערב אורות חג המולד', stops: ['אוקספורד סטריט', 'ריג׳נט סטריט', 'קרנבי סטריט', 'פיקדילי סירקס', 'לסטר סקוור',
+  'קובנט גארדן – עצי ווסט אנד', 'טרפלגר סקוור', 'ביג בן והפרלמנט', 'גשר ווסטמינסטר', 'לונדון איי ושוק החורף בסאות׳בנק'] }];
+const seenPresets = new Set(JSON.parse(localStorage.getItem('london-presets') || '[]'));
+for (const p of PRESETS) if (!seenPresets.has(p.name)) {
+  if (!routes.some(r => r.name === p.name)) routes.push(p);
+  seenPresets.add(p.name);
+}
+localStorage.setItem('london-presets', JSON.stringify([...seenPresets]));
+localStorage.setItem('london-routes', JSON.stringify(routes));
 
 let map = null, info = null, pins = [];
 let locating = false, signPlace = null, focusName = null, reframe = false, query = '', fullBtn = null;
