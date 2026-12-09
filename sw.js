@@ -1,4 +1,4 @@
-const CACHE = 'london-v21';
+const CACHE = 'london-v22';
 const SHELL = ['./', 'style.css', 'csv.js', 'near.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e =>
